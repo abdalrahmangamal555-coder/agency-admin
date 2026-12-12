@@ -17,6 +17,7 @@ const PAGES: Record<string, ReactElement> = {
   "/ideation": page(() => import("./pages/ideation/IdeationPage")),
   "/thumbnails": page(() => import("./pages/thumbnails/ThumbnailsPage")),
   "/settings": page(() => import("./pages/settings/SettingsPage")),
+  "/analytics": page(() => import("./pages/analytics/AnalyticsPage")),
 };
 
 const router = createBrowserRouter([

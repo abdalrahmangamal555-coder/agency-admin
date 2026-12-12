@@ -25,7 +25,7 @@ export async function insert(db: D1Database, table: string, data: Record<string,
 
 /** Update only the whitelisted columns that are present in `data`. */
 export async function update(db: D1Database, table: string, id: string, data: Record<string, unknown>, allowed: string[]) {
-  const keys = Object.keys(data).filter((k) => allowed.includes(k));
+  const keys = Object.keys(data).filter((k) => allowed.includes(k) && data[k] !== undefined);
   if (!keys.length) return;
   await db
     .prepare(`UPDATE ${table} SET ${keys.map((k) => `${k} = ?`).join(", ")} WHERE id = ?`)
