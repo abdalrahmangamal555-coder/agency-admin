@@ -5,6 +5,7 @@ import { analyzeClient, fetchChannelBasics } from "../lib/analysis";
 import { handleError } from "../lib/http";
 import { ensurePayments } from "../lib/payments";
 import { parseChannelInput } from "../lib/youtube";
+import { generateSuggestions, type Kind } from "../lib/suggestions";
 
 const handleName = (url: string) => { const p = parseChannelInput(url); return (p.handle ?? p.username ?? p.id ?? url).replace(/^@/, ""); };
 
@@ -73,6 +74,22 @@ export const clients = new Hono<AppEnv>()
       if (!(err instanceof Error && err.message.includes("not configured"))) {
         await run(c.env.DB, "UPDATE Client SET analysisError = ? WHERE id = ?", String(err instanceof Error ? err.message : err), id);
       }
+      return handleError(c, err);
+    }
+  })
+  /** Saved Suggested Titles / Ideas — they stay until "Regenerate" is clicked. */
+  .get("/:id/suggestions", async (c) => {
+    const rows = await all<{ kind: Kind; payload: string }>(c.env.DB, "SELECT kind, payload FROM ClientSuggestion WHERE clientId = ?", c.req.param("id"));
+    const out: Record<string, unknown> = { TITLES: null, IDEAS: null };
+    for (const r of rows) out[r.kind] = JSON.parse(r.payload);
+    return c.json(out);
+  })
+  .post("/:id/suggestions/:kind", async (c) => {
+    const kind = c.req.param("kind").toUpperCase() as Kind;
+    if (kind !== "TITLES" && kind !== "IDEAS") return c.json({ error: "Invalid kind" }, 400);
+    try {
+      return c.json(await generateSuggestions(c.env.DB, c.env.CACHE, c.req.param("id"), kind));
+    } catch (err) {
       return handleError(c, err);
     }
   })
