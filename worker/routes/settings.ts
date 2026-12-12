@@ -5,7 +5,7 @@ import { INTEGRATIONS, getSettings, integrationStatus, setSetting } from "../lib
 /** Never send secrets back to the browser in full. */
 const mask = (v: string) => (v.length <= 8 ? "••••" : `${v.slice(0, 4)}••••${v.slice(-4)}`);
 const SECRET_KEYS: string[] = Object.values(INTEGRATIONS).flatMap((i) => [...i.keys]);
-const PUBLIC_KEYS = ["anthropic_model", "capacity_limit", "welcome_dismissed", "agency_name"];
+const PUBLIC_KEYS = ["anthropic_model", "higgsfield_model_path", "capacity_limit", "welcome_dismissed", "agency_name"];
 
 export const settings = new Hono<AppEnv>()
   .get("/", async (c) => {

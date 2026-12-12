@@ -6,6 +6,7 @@ import { settings } from "./routes/settings";
 import { payments } from "./routes/payments";
 import { money } from "./routes/money";
 import { ideation } from "./routes/ideation";
+import { thumbnails, images } from "./routes/thumbnails";
 
 const app = new Hono<AppEnv>().basePath("/api");
 
@@ -31,6 +32,8 @@ app.route("/settings", settings);
 app.route("/payments", payments);
 app.route("/money", money);
 app.route("/ideation", ideation);
+app.route("/thumbnails", thumbnails);
+app.route("/images", images);
 
 app.notFound((c) => c.json({ error: "Not found" }, 404));
 app.onError((err, c) => {
