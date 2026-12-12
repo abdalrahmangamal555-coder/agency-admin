@@ -14,6 +14,7 @@ const page = (load: () => Promise<{ default: ComponentType }>) => {
 const PAGES: Record<string, ReactElement> = {
   "/clients": page(() => import("./pages/clients/ClientsList")),
   "/money": page(() => import("./pages/money/MoneyPage")),
+  "/ideation": page(() => import("./pages/ideation/IdeationPage")),
 };
 
 const router = createBrowserRouter([

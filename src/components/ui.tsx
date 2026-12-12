@@ -29,12 +29,13 @@ export function Button({ variant = "secondary", size = "md", loading, className,
   );
 }
 
-const fieldCls = "w-full rounded-md border-[0.5px] border-line bg-glass px-3 text-[15px] text-fg placeholder:text-fg-2/70 outline-none transition focus:border-accent-blue/60 focus:ring-2 focus:ring-accent-blue/20";
+const fieldCls = "rounded-md border-[0.5px] border-line bg-glass px-3 text-[15px] text-fg placeholder:text-fg-2/70 outline-none transition focus:border-accent-blue/60 focus:ring-2 focus:ring-accent-blue/20";
 
-export const Input = ({ className, ...p }: InputHTMLAttributes<HTMLInputElement>) => <input className={cn(fieldCls, "h-10", className)} {...p} />;
-export const Textarea = ({ className, ...p }: TextareaHTMLAttributes<HTMLTextAreaElement>) => <textarea className={cn(fieldCls, "min-h-24 py-2.5", className)} {...p} />;
+const width = (c?: string) => (/(^|\s)!?w-/.test(c ?? "") ? "" : "w-full");
+export const Input = ({ className, ...p }: InputHTMLAttributes<HTMLInputElement>) => <input className={cn(fieldCls, width(className), "h-10", className)} {...p} />;
+export const Textarea = ({ className, ...p }: TextareaHTMLAttributes<HTMLTextAreaElement>) => <textarea className={cn(fieldCls, width(className), "min-h-24 py-2.5", className)} {...p} />;
 export const Select = ({ className, children, ...p }: SelectHTMLAttributes<HTMLSelectElement>) => (
-  <select className={cn(fieldCls, "h-10 appearance-none bg-[length:12px] bg-[right_12px_center] bg-no-repeat pr-8", className)}
+  <select className={cn(fieldCls, width(className), "h-10 appearance-none bg-[length:12px] bg-[right_12px_center] bg-no-repeat pr-8", className)}
     style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5l3 3 3-3' stroke='%2386868b' fill='none' stroke-width='1.5'/%3E%3C/svg%3E\")" }}
     {...p}>{children}</select>
 );

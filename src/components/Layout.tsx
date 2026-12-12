@@ -5,6 +5,9 @@ import { Background } from "./Background";
 import { NAV } from "../lib/nav";
 import { usePersistentBool } from "../lib/theme";
 
+/** Chat-style pages that manage their own full-height layout. */
+const FULL_BLEED = ["/ideation", "/thumbnails"];
+
 export function Layout() {
   const [collapsed, setCollapsed] = usePersistentBool("sidebar-collapsed", false);
   const { pathname } = useLocation();
@@ -16,11 +19,17 @@ export function Layout() {
       <Sidebar collapsed={collapsed} onToggle={() => setCollapsed(!collapsed)} />
       <div className="flex min-w-0 flex-1 flex-col">
         <TopBar title={current?.label ?? "Agency Admin"} />
-        <main className="flex-1 overflow-y-auto">
-          <div key={pathname} className="page-in mx-auto max-w-6xl px-8 py-10">
+        {FULL_BLEED.some((p) => pathname.startsWith(p)) ? (
+          <main key={pathname.split("/")[1]} className="page-in relative flex min-h-0 flex-1">
             <Outlet />
-          </div>
-        </main>
+          </main>
+        ) : (
+          <main className="flex-1 overflow-y-auto">
+            <div key={pathname} className="page-in mx-auto max-w-6xl px-8 py-10">
+              <Outlet />
+            </div>
+          </main>
+        )}
       </div>
     </div>
   );
