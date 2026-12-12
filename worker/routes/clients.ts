@@ -52,7 +52,11 @@ export const clients = new Hono<AppEnv>()
   .patch("/:id", async (c) => {
     const id = c.req.param("id");
     const body = await c.req.json<Record<string, unknown>>();
-    await update(c.env.DB, "Client", id, { ...body, updatedAt: nowIso() }, [...EDITABLE, "updatedAt"]);
+    if (body.status === "CHURNED") {
+      const cur = await first<{ status: string }>(c.env.DB, "SELECT status FROM Client WHERE id = ?", id);
+      if (cur?.status !== "CHURNED") body.churnedAt = nowIso().slice(0, 10);
+    } else if (body.status === "ACTIVE") body.churnedAt = null;
+    await update(c.env.DB, "Client", id, { ...body, updatedAt: nowIso() }, [...EDITABLE, "churnedAt", "updatedAt"]);
     await ensurePayments(c.env.DB);
     return c.json(await first(c.env.DB, "SELECT * FROM Client WHERE id = ?", id));
   })

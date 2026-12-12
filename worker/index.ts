@@ -4,6 +4,7 @@ import { clients } from "./routes/clients";
 import { team } from "./routes/team";
 import { settings } from "./routes/settings";
 import { payments } from "./routes/payments";
+import { money } from "./routes/money";
 
 const app = new Hono<AppEnv>().basePath("/api");
 
@@ -27,6 +28,7 @@ app.route("/clients", clients);
 app.route("/team", team);
 app.route("/settings", settings);
 app.route("/payments", payments);
+app.route("/money", money);
 
 app.notFound((c) => c.json({ error: "Not found" }, 404));
 app.onError((err, c) => {

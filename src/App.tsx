@@ -13,6 +13,7 @@ const page = (load: () => Promise<{ default: ComponentType }>) => {
 /** Built tabs. Anything not listed here still shows its "coming soon" placeholder. */
 const PAGES: Record<string, ReactElement> = {
   "/clients": page(() => import("./pages/clients/ClientsList")),
+  "/money": page(() => import("./pages/money/MoneyPage")),
 };
 
 const router = createBrowserRouter([
