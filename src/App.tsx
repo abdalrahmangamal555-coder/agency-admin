@@ -4,6 +4,8 @@ import { Layout } from "./components/Layout";
 import { Loading } from "./components/ui";
 import { Placeholder } from "./pages/Placeholder";
 import { NAV } from "./lib/nav";
+import { AuthProvider } from "./lib/auth";
+import { LoginScreen, SetupScreen } from "./components/LoginScreen";
 
 const page = (load: () => Promise<{ default: ComponentType }>) => {
   const C = lazy(load);
@@ -37,5 +39,9 @@ const router = createBrowserRouter([
 ]);
 
 export default function App() {
-  return <RouterProvider router={router} />;
+  return (
+    <AuthProvider fallback={(a) => (a.setupRequired ? <SetupScreen onDone={a.refresh} /> : <LoginScreen onDone={a.refresh} />)}>
+      <RouterProvider router={router} />
+    </AuthProvider>
+  );
 }

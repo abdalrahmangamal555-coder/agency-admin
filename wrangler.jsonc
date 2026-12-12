@@ -16,5 +16,6 @@
       "migrations_dir": "migrations"
     }
   ],
+  "triggers": { "crons": ["*/30 * * * *"] },
   "kv_namespaces": [{ "binding": "CACHE", "id": "6a39ad8d925443aa8b2df26518a47d4e" }]
 }

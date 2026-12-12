@@ -1,7 +1,8 @@
 import { useSearchParams } from "react-router-dom";
 import { PageHeader } from "../../components/PageHeader";
 import { Segmented } from "../../components/ui";
-import { SystemStatus } from "../SystemStatus";
+import { Integrations } from "./Integrations";
+import { TeamAccess } from "./TeamAccess";
 import { AiTraining } from "./AiTraining";
 
 type Tab = "training" | "integrations" | "team";
@@ -17,7 +18,8 @@ export default function SettingsPage() {
           options={[{ value: "training", label: "AI Training" }, { value: "integrations", label: "Integrations" }, { value: "team", label: "Team access" }]} />
       </div>
       {tab === "training" && <AiTraining />}
-      {tab !== "training" && <SystemStatus />}
+      {tab === "integrations" && <Integrations />}
+      {tab === "team" && <TeamAccess />}
     </>
   );
 }

@@ -4,6 +4,7 @@ import { TopBar } from "./TopBar";
 import { Background } from "./Background";
 import { NAV } from "../lib/nav";
 import { usePersistentBool } from "../lib/theme";
+import { FeatureBanner, WelcomeModal } from "./Welcome";
 
 /** Chat-style pages that manage their own full-height layout. */
 const FULL_BLEED = ["/ideation", "/thumbnails"];
@@ -19,6 +20,8 @@ export function Layout() {
       <Sidebar collapsed={collapsed} onToggle={() => setCollapsed(!collapsed)} />
       <div className="flex min-w-0 flex-1 flex-col">
         <TopBar title={current?.label ?? "Agency Admin"} />
+        <FeatureBanner />
+        <WelcomeModal />
         {FULL_BLEED.some((p) => pathname.startsWith(p)) ? (
           <main key={pathname.split("/")[1]} className="page-in relative flex min-h-0 flex-1">
             <Outlet />
