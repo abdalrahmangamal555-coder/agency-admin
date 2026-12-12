@@ -18,6 +18,11 @@ const PAGES: Record<string, ReactElement> = {
   "/thumbnails": page(() => import("./pages/thumbnails/ThumbnailsPage")),
   "/settings": page(() => import("./pages/settings/SettingsPage")),
   "/analytics": page(() => import("./pages/analytics/AnalyticsPage")),
+  "/": page(() => import("./pages/dashboard/DashboardPage")),
+  "/calendar": page(() => import("./pages/calendar/CalendarPage")),
+  "/team": page(() => import("./pages/team/TeamPage")),
+  "/leads": page(() => import("./pages/leads/LeadsPage")),
+  "/onboarding": page(() => import("./pages/onboarding/OnboardingPage")),
 };
 
 const router = createBrowserRouter([
