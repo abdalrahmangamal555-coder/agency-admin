@@ -1,17 +1,26 @@
+import { lazy, Suspense, type ComponentType, type ReactElement } from "react";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import { Layout } from "./components/Layout";
+import { Loading } from "./components/ui";
 import { Placeholder } from "./pages/Placeholder";
-import { SystemStatus } from "./pages/SystemStatus";
 import { NAV } from "./lib/nav";
+
+const page = (load: () => Promise<{ default: ComponentType }>) => {
+  const C = lazy(load);
+  return <Suspense fallback={<Loading />}><C /></Suspense>;
+};
+
+/** Built tabs. Anything not listed here still shows its "coming soon" placeholder. */
+const PAGES: Record<string, ReactElement> = {
+  "/clients": page(() => import("./pages/clients/ClientsList")),
+};
 
 const router = createBrowserRouter([
   {
     element: <Layout />,
     children: [
-      ...NAV.map((item) => ({
-        path: item.path,
-        element: <Placeholder item={item}>{item.path === "/settings" && <SystemStatus />}</Placeholder>,
-      })),
+      ...NAV.map((item) => ({ path: item.path, element: PAGES[item.path] ?? <Placeholder item={item} /> })),
+      { path: "/clients/:id", element: page(() => import("./pages/clients/ClientPage")) },
       { path: "*", element: <Placeholder item={NAV[0]} /> },
     ],
   },
